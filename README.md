@@ -4,7 +4,7 @@ A local trade desk for reviewing one steel, aluminium or inverter line at a time
 
 ## Browser Interactive Showcase
 
-The [static edition](code/frontend/showcase/README.md) supports six synthetic cases with line evidence, reversible scenarios and downloadable JSON receipts. It runs independently of FastAPI after the static build. No customer files are accepted in the browser edition.
+The [static edition](code/frontend/showcase/README.md) supports six synthetic cases with line evidence, reversible scenarios and downloadable JSON receipts. It runs independently of FastAPI after the static build. Open Try your documents to paste an anonymised labelled shipment, edit the prior tonnage and price, or replay an encrypted correction offline once loaded. Use D33 ROI to model broker capacity separately from tax exposure. Searchable PDFs require the local application.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ Open [the desk](http://127.0.0.1:8430). Load Shenzhen. Compare lines 5 and 9, pr
 
 ## Evidence and limits
 
-The six examples are synthetic. The [paired regression report](materials/evidence/Benchmark.md) distinguishes text calculations from PDF abstentions. The separate research inputs and answer file are outside this source distribution. No production accuracy or time savings have been established. Use anonymised test files. Confirm rules, current lists and eligibility with qualified reviewers before any operational use.
+The six examples are synthetic. The [paired regression report](materials/evidence/Benchmark.md) compares text and searchable PDF results with earlier versions. The separate research inputs and answer file are outside this source distribution. No production accuracy or time savings have been established. Use anonymised test files. Confirm rules, current lists and eligibility with qualified reviewers before any operational use.
 
 See the [technical guide](code/README.md) for browser checks, model limits, reference data and receipt verification. Localisation test strings use Unicode escapes in the Python source. The [third-party notices](code/THIRD_PARTY_NOTICES.txt) describe bundled components. This source snapshot grants no additional licence to third-party data.
 

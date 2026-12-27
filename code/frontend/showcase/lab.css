@@ -1,0 +1,180 @@
+.switch {
+  display: flex;
+  margin: 16px 0 0;
+  gap: 6px;
+  border-bottom: 1px solid #ccd9df;
+}
+.switch button {
+  padding: 12px 19px;
+  border-bottom: 3px solid transparent;
+  color: #506779;
+  font-size: 15px;
+}
+.switch button[aria-pressed="true"] {
+  color: #006b70;
+  border-color: currentColor;
+}
+.lab {
+  padding-top: 22px;
+}
+.lab .board {
+  align-items: start;
+}
+.lab p,
+.finding {
+  color: #4f6476;
+  margin: 10px 0;
+  max-width: 83ch;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.lab input,
+.lab textarea,
+.lab select {
+  display: block;
+  width: 100%;
+  border: 1px solid #bdcdd4;
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  font: 15px Arial;
+  color: #10283a;
+  min-width: 0;
+}
+.lab input {
+  margin-top: 5px;
+}
+.lab select {
+  width: auto;
+}
+.lab label {
+  font-size: 14px;
+  min-width: 0;
+}
+.lab textarea {
+  margin: 16px 0 10px;
+  resize: vertical;
+  height: 355px;
+  font: 14px/22px monospace;
+  white-space: pre;
+}
+.lab .inputs,
+.finding > div {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.inputs label {
+  flex: 1;
+  min-width: 140px;
+}
+.finding {
+  border-top: 1px solid #d5dfe4;
+  padding-top: 10px;
+}
+.finding b {
+  color: #10283a;
+}
+.finding > div {
+  margin: 6px 0;
+}
+.runtime,
+.lab .chain,
+#verification {
+  color: #006b70;
+  font: bold 13px monospace;
+}
+.focusline {
+  overflow-wrap: anywhere;
+  background: #fff0d8;
+  padding: 9px;
+}
+.lab .outline {
+  padding: 12px;
+}
+.roirow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 11px;
+}
+.roirow input {
+  width: 105px;
+  text-align: right;
+}
+.lab .income {
+  background: #10283a;
+  color: #fff;
+  padding: 26px;
+}
+#net {
+  display: block;
+  font: clamp(28px, 4vw, 58px)/1.3 Georgia;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.04em;
+}
+.income p,
+.income small {
+  color: #c7e4e4;
+}
+.income dl > div {
+  border-color: #476070;
+}
+.meter {
+  height: 6px;
+  background: #647789;
+  margin: 12px 0 20px;
+  position: relative;
+}
+.meter div {
+  height: 100%;
+  background: #80d9ce;
+}
+.meter:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 2px;
+  height: 14px;
+  background: #fff;
+}
+.lab .file {
+  display: block;
+  margin: 18px 0 12px;
+}
+.lab .file input {
+  width: min(100%, 480px);
+}
+@media (max-width: 650px) {
+  .switch {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .switch button {
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+  .lab .bar {
+    flex-wrap: wrap;
+  }
+  .lab .inputs label {
+    flex-basis: 100%;
+  }
+  .lab textarea {
+    height: 210px;
+    font-size: 16px;
+  }
+  .lab input {
+    font-size: 16px;
+  }
+  .lab .income {
+    padding: 18px;
+  }
+  .lab .runtime {
+    font-size: 12px;
+  }
+}

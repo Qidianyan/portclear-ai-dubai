@@ -33,7 +33,7 @@ def check(url):
         )
         evidence["version"] = b.version
         page = b.new_page(viewport={"width": 1440, "height": 900})
-        page.set_default_timeout(5500)
+        page.set_default_timeout(30000)
         page.on(
             "console", lambda m: errors.append(m.text) if m.type == "error" else None
         )
@@ -47,21 +47,143 @@ def check(url):
                 errors.append([r.status, r.url])
 
         page.on("response", record)
+        page.add_init_script(
+            "const Constructor=window.Worker;window.Worker=class extends Constructor{constructor(...a){super(...a);window.testWorker=this}}"
+        )
         page.goto(url)
         ready = ".receipt button:enabled"
         page.wait_for_selector(ready)
         evidence["local_ready_ms"] = round(page.evaluate("performance.now()"))
         assert "19e24cfff953" in page.inner_text(".receipt")
-        assert len(requests) == 3 and not errors, (requests, errors)
+        page.wait_for_function(
+            "document.querySelector('.runtime').dataset.ready==='true'", timeout=120000
+        )
+        evidence["worker_ms"] = round(page.evaluate("performance.now()"))
+        assert len(requests) >= 3 and not errors, (requests, errors)
+        total = len(requests)
         evidence["loaded"] = [x.removeprefix(url) for x in requests]
         page.context.set_offline(True)
 
         def bounds():
+            city = "desk"
             overflow = page.evaluate(
-                """()=>[...document.querySelectorAll('html,body,header,nav,main,.case,.card,.receipt,.row,.issue,.settings,dialog[open],.docline')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.tagName)"""
+                """()=>[...document.querySelectorAll('html,body,header,nav,main,.case,.card,.receipt,.row,.issue,.settings,.lab,.switch,.inputs,dialog[open],.docline')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.tagName)"""
             )
             assert not overflow, (w, city, overflow)
 
+        page.get_by_text("Try your documents", exact=True).click()
+        page.wait_for_selector(".chain")
+        for w in [1440, 1280, 1024, 820, 768, 600, 390, 320]:
+            page.set_viewport_size({"width": w, "height": 840})
+            bounds()
+            if w in [1440, 390]:
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=out / f"{engine}-lab-{w}.png", full_page=True)
+            page.get_by_text("D33 · ROI", exact=True).click()
+            bounds()
+            assert page.inner_text("#net") == "$300.00"
+            assert page.inner_text("#exposure") == "€25,911.48"
+            if w in [1440, 390]:
+                page.screenshot(path=out / f"{engine}-roi-{w}.png", full_page=True)
+            page.locator(".roirow input").first.fill("40")
+            assert page.inner_text("#net") == "$0.00"
+            page.locator(".roirow input").first.fill("60")
+            page.get_by_text("Try your documents", exact=True).click()
+        evidence["lab_and_roi_widths"] = 8
+        page.locator(".finding .line").first.click()
+        assert "L5" in page.inner_text(".focusline")
+        editor = page.locator("textarea")
+        editor.fill(CASES[1][3].replace("V-26-841", "pending"))
+        page.wait_for_selector(".lab .chain")
+        page.get_by_text("D33 · ROI", exact=True).click()
+        assert page.inner_text("#exposure") == "Withheld"
+        assert page.inner_text("#net") == "$300.00"
+        page.get_by_role("button", name="Review evidence", exact=True).click()
+        evidence["withdrawal_keeps_capacity"] = True
+        editor.fill("")
+        assert page.locator(".vault .outline").is_disabled()
+        editor.fill(
+            CASES[1][3].replace("288,000.00", "317,549.53").replace("0.480", "0.5321")
+        )
+        page.locator(".lab .inputs input").nth(0).fill("81.7391")
+        page.locator(".lab .inputs input").nth(1).fill("0.001")
+        page.get_by_role("button", name="Preview USD correction").click()
+        page.wait_for_selector(".lab .chain")
+        with page.expect_download() as dl:
+            page.locator(".vault .outline").click()
+        obj = json.loads(dl.value.path().read_text())
+        assert obj["tariff"]["mainland"] == "15877.48"
+        evidence["custom_linked"] = verify(obj, obj["parent"])
+        (out / f"{engine}-linked.json").write_text(json.dumps(obj, indent=2))
+        box = page.locator("input[type=password]")
+        phrase = os.urandom(16).hex()
+        box.fill(phrase)
+        with page.expect_download() as dl:
+            page.locator(".vault .option").click()
+        envelope = json.loads(dl.value.path().read_text())
+        assert "source_text" not in envelope and envelope["format"].startswith(
+            "PortClear-AES"
+        )
+        upload = page.locator("input[type=file]")
+
+        def try_file(record, ok):
+            upload.set_input_files(
+                {
+                    "name": "test.json",
+                    "mimeType": "application/json",
+                    "buffer": json.dumps(record).encode(),
+                }
+            )
+            page.wait_for_function(
+                "ok=>document.querySelector('#verification').textContent.startsWith(ok?'Replay verified':'Verification failed')",
+                arg=ok,
+            )
+
+        try_file(envelope, True)
+        box.fill(phrase + "x")
+        try_file(envelope, False)
+        box.fill(phrase)
+        try_file(obj, True)
+        obj["parent"]["tariff"]["mainland"] = "1"
+        try_file(obj, False)
+        obj["parent"]["tariff"]["mainland"] = None
+        try_file(obj, True)
+        obj["source_text"] += " altered"
+        try_file(obj, False)
+        evidence["verify"] = [
+            "encrypted read",
+            "wrong key rejected",
+            "plain read",
+            "parent change rejected",
+            "source change rejected",
+        ]
+        if os.getenv("COMPARATOR"):
+            rows = json.loads(Path(os.environ["COMPARATOR"]).read_text())
+            results = []
+            for row in rows:
+                summary = page.evaluate(
+                    """input=>new Promise(resolve=>{
+                const w=window.testWorker;
+                const handler=({data})=>{if(data.id!==-1)return;w.removeEventListener('message',handler);const r=data.result;
+                resolve(!r?data.error:{receipt:r.dossier.receipt_sha256,values:[r.tariff.mainland,r.carbon.cost,r.carbon.supplier_cost??null,r.carbon.evidence_delta??null],decision:r.policy.status})};
+                w.addEventListener('message',handler);w.postMessage({id:-1,input})})""",
+                    row["args"],
+                )
+                results.append(
+                    {
+                        "name": row["name"],
+                        "result": summary,
+                        "match": summary
+                        == {k: row[k] for k in ["receipt", "values", "decision"]},
+                    }
+                )
+            (out / f"{engine}-comparison.json").write_text(
+                json.dumps(results, indent=1)
+            )
+            evidence["parity"] = sum(r["match"] for r in results)
+            print("Parity", len(results), evidence["parity"], flush=True)
+            assert all(r["match"] for r in results)
+        page.get_by_role("button", name="Case desk").click()
         for w in [1440, 1280, 1024, 820, 768, 600, 390, 320]:
             page.set_viewport_size({"width": w, "height": 850})
             for i, (city, _, port, raw) in enumerate(CASES):
@@ -91,7 +213,7 @@ def check(url):
             for mask in range(1 << len(choices[port])):
                 for j in range(len(choices[port])):
                     if (mask ^ last) & (1 << j):
-                        page.locator(".option").nth(j).click()
+                        page.locator(".row .option").nth(j).click()
                 last = mask
                 for prior in ["0", "0.000001"] if port == "OMSOH" else ["0"]:
                     if prior != "0":
@@ -145,10 +267,10 @@ def check(url):
                         evidence["downloads"] += 1
                     if prior != "0":
                         page.locator(".prior").click()
-            page.locator(".outline").click()
+            page.locator(".evidence .outline").click()
             page.wait_for_selector(ready)
             if i == 1:
-                page.locator(".option").first.click()
+                page.locator(".row .option").first.click()
                 page.wait_for_selector(ready)
                 assert "19e24cfff953 → 6daf44141e42" in page.inner_text(".receipt")
                 page.locator(".row .line").first.click()
@@ -167,7 +289,7 @@ def check(url):
                     page.inner_text("[data-id=supplier]") == "Withheld"
                     and page.inner_text("[data-id=default]") == "€28,311.91"
                 )
-        assert len(requests) == 3 and not errors and evidence["downloads"] == 78, (
+        assert len(requests) == total and not errors and evidence["downloads"] == 78, (
             requests,
             errors,
         )

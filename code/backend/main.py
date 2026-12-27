@@ -1,5 +1,6 @@
 import io
 import json
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from pdf_layout import recover
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
 from starlette.concurrency import run_in_threadpool
@@ -80,6 +82,10 @@ def extract(body):
             pages = []
             for page in pdf.pages:
                 content = page.extract_text()
+                if b"/ReversedChars" in page.get_contents().get_data() or re.search(
+                    r"[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefc]", content
+                ):
+                    content = recover(page)
                 if not valid(content) or len(content) + sum(map(len, pages)) > 60000:
                     raise ValueError()
                 pages.append(content)
@@ -93,7 +99,7 @@ def extract(body):
     except Exception as exc:
         raise HTTPException(
             422,
-            "Use UTF-8 text or a searchable PDF up to 20 pages. Scans require OCR first.",
+            "Use UTF-8 text or a searchable PDF up to 20 pages. Manual review required for uncertain layouts. Scans require OCR first.",
         ) from exc
 
 

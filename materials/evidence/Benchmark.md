@@ -13,7 +13,18 @@
 
 **Comparison.** The earlier packaged engine passed 92 of 100 dirty cases under the same field and amount checks. Three conflicting CIF values lacked a specific field flag. Five invoice currency labels triggered an unnecessary carbon stop. A separate line check found only 82 of 100 changed lines attached to the relevant issue, including omissions for duplicate totals and ambiguous tons. The updated build passed all 100 on both measures. The same corpus informed the fixes. This is a paired engineering test, with no field accuracy inference.
 
-**PDF stress test.** Printing the same inputs through desktop Chromium produced 60 usable English or Chinese label sets. All 60 matched. All 40 with Arabic presentation forms required manual review because extraction could reorder labels, digits and separators. The build withheld amounts and requested verified, logical-order UTF-8 text. These 40 count as abstentions. The labelled text test includes Arabic and bilingual inputs. Product descriptions are in English. Scans, arbitrary tables and handwriting remain outside this test.
+**Searchable PDF replay.** We printed each text bundle and its control in Chromium, then fed the same PDF bytes to both versions. A match requires the expected amounts or blanks across eight outputs, the relevant issue for dirty files, the applicable duty currency and the same decision as text. A manual referral counts as a miss. Separately we compared the ordered source, field and value triples with the text run.
+
+| Matched out of 100 | Earlier build | R5 |
+|---|---:|---:|
+| Dirty PDFs | 60 | 100 |
+| Control PDFs | 59 | 100 |
+| Dirty PDFs with identical evidence triples | 59 | 100 |
+| Control PDFs with identical evidence triples | 59 | 100 |
+
+Each group included 20 Arabic and 20 Arabic-English label sets. All 40 previously required manual review. Horizontal text positions and marked direction runs now preserve the logical fields and the order of digits. A Chinese mass boundary also needed repair. The product names in this test are English. Four additional printed variants tested an unfamiliar amount, currency disagreement, weight disagreement and a repeated invoice. Twelve uncertain or damaged variants returned HTTP 422, including a raster-only page, missing font, conflicting digit mapping and rotations. Another test printed four versions of an Arabic form with left-to-right, right-to-left and automatic page direction. The final 12 results matched the corresponding labelled text, including issuer currency and weight conflicts. This checks a marked title and a label at the right edge of each Arabic line. No OCR is built in. Other PDF producers, arbitrary tables and customer paperwork remain unvalidated.
+
+**Browser comparison.** In each of Chromium and WebKit the sandbox matched FastAPI on 205 runs, including both text groups and five custom scenarios. We compared duty, default, supplier and difference values, status and the receipt digest. The implementations share Python rules. This measures consistency and does not provide independent evidence of legal correctness. The sandbox can encrypt both records and replay their source. Neither encryption nor replay authenticates an issuer.
 
 **Reproduction boundary.** A separate generator read the pinned [Commission workbooks](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en) and [UAE base schedule](https://www.trade.gov.ae/documents/d/guest/uae-eurasia_epa) directly. Fraction arithmetic checks cent rounding and threshold activation across four CN codes, eight origins, eight currencies and Q1–Q3 2026 reference prices. It tests the same policy assumptions as the desk. It cannot establish legal applicability. All 200 input and result receipts verified and repeated. Changing the recorded duty, carbon amount or input fingerprint failed verification in 600 separate checks. Receipts are unsigned.
 

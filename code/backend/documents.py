@@ -157,6 +157,22 @@ def parse(raw):
                     "after": s,
                 }
             )
+        # Tight PDF columns may join a Latin unit to a Chinese field label.
+        spaced = re.sub(
+            r"(?i)(?<=\d)(\s*(?:mt|kg|t|pcs|coils|bundles))(?=(?:\u51c0\u91cd|\u6bdb\u91cd|\u6570\u91cf|\u91d1\u989d|\u6d77\u5173\u7f16\u7801)\s*[:=])",
+            r"\1 ",
+            s,
+        )
+        if spaced != s:
+            transforms.append(
+                {
+                    "line": line,
+                    "operation": "Metric field boundary",
+                    "before": s,
+                    "after": spaced,
+                }
+            )
+            s = spaced
         if not re.search(r"[|;\t]", s):
             matches = list(COLUMN.finditer(s))
             if len(matches) > 1 and matches[0].start() == 0:

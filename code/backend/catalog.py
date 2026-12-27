@@ -1,9 +1,14 @@
 """Small local neural ranker. Hard evidence gates all calculations."""
 
+import json
+import math
 import re
+import sys
 from decimal import Decimal as D
+from pathlib import Path
 
-import numpy as np
+if sys.platform != "emscripten":
+    import numpy as np
 
 # CN8 where resolved, otherwise HS6. Training phrases are authored for this corridor.
 PRODUCTS = {
@@ -49,14 +54,30 @@ def train():
     return a, b
 
 
-A, B = train()
+if sys.platform == "emscripten":
+    A, B = json.loads(Path(__file__).with_name("weights.json").read_text())
+else:
+    A, B = train()
+
+
+def rank(t):
+    if sys.platform == "emscripten":
+        selected = [row for word, row in zip(vocab, A, strict=True) if word in t]
+        hidden = [math.tanh(sum(row[i] for row in selected)) for i in range(20)]
+        logits = [
+            math.exp(sum(x * y for x, y in zip(hidden, col, strict=True)))
+            for col in zip(*B, strict=True)
+        ]
+        best = max(range(len(logits)), key=logits.__getitem__)
+        return best, round(logits[best] / sum(logits), 4)
+    p = np.exp(np.tanh(vector(t) @ A) @ B)
+    best = int(p.argmax())
+    return best, round(float(p[best] / p.sum()), 4)
 
 
 def classify(description, declared):
     t = tokens(description)
-    p = np.exp(np.tanh(vector(t) @ A) @ B)
-    best = int(p.argmax())
-    score = round(float(p[best] / p.sum()), 4)
+    best, score = rank(t)
     candidate = CODES[best] if score >= 0.50 else None
     subject = re.split(r"\s+for\s+", description, maxsplit=1, flags=re.IGNORECASE)[0]
     if candidate and (
