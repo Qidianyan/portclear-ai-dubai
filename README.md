@@ -2,6 +2,10 @@
 
 A local trade desk for reviewing one steel, aluminium or inverter line at a time. The reviewer can see which evidence supports each amount, try a reversible currency correction and export a linked receipt. The desk has no filing authority.
 
+## Browser Interactive Showcase
+
+The [static edition](code/frontend/showcase/README.md) supports six synthetic cases with line evidence, reversible scenarios and downloadable JSON receipts. It runs independently of FastAPI after the static build. No customer files are accepted in the browser edition.
+
 ## Run locally
 
 Use Python 3.13 and Node.js 24 on a trusted machine. The first install needs network access. The desk itself runs on loopback.
