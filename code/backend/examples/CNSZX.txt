@@ -1,0 +1,15 @@
+COMMERCIAL INVOICE   SZ-260219
+Seller: Pearl Estuary Extrusions | Consignee: Rijn Arcade BV
+Description: recycled aluminium alloy hollow profiles EN AW 6063 T6
+CN 7604.21.00 | Origin: China | Destination: NL
+CIF Jebel Ali | Invoice total: USD 288,000.00
+Qty: 96 bundles | NET WT 96,000 kg | GROSS WT 97,440 kg
+End use: architectural frames
+PACKING LIST   SZ-260219
+Origin CN | Qty 96 bundles | N.W. 96 MT | G.W. 97.44 MT | Currency EUR
+MILL TEST CERTIFICATE   SX-841
+Heat: T6-841 | Origin CN | Grade: 6063 | Net: 96000 kg
+OPERATOR REPORT
+Installation: SZ-EX-04 | Verification ref: V-26-841
+Direct: 0.480 tCO2e/t | Indirect: 1.260 tCO2e/t | SEFA: 0.1482
+Period: 2026

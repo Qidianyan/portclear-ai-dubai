@@ -1,0 +1,38 @@
+[
+  {
+    "city": "Shanghai",
+    "title": "Cold-rolled coil",
+    "port": "CNSHA",
+    "file": "CNSHA.txt"
+  },
+  {
+    "city": "Shenzhen",
+    "title": "Recycled aluminium",
+    "port": "CNSZX",
+    "file": "CNSZX.txt"
+  },
+  {
+    "city": "Ningbo",
+    "title": "Solar inverters",
+    "port": "CNNGB",
+    "file": "CNNGB.txt"
+  },
+  {
+    "city": "Mumbai",
+    "title": "Stainless sheet",
+    "port": "INBOM",
+    "file": "INBOM.txt"
+  },
+  {
+    "city": "Sohar",
+    "title": "Solid alloy profiles",
+    "port": "OMSOH",
+    "file": "OMSOH.txt"
+  },
+  {
+    "city": "Alexandria",
+    "title": "Hollow extrusions",
+    "port": "EGALY",
+    "file": "EGALY.txt"
+  }
+]

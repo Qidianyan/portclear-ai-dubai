@@ -1,0 +1,307 @@
+{
+  "factors": {
+    "72091790": {
+      "CN": {
+        "base": "3.205",
+        "benchmark": "1.458",
+        "bm_row": 218,
+        "group": "7209",
+        "route": "(C)",
+        "row": 102,
+        "sheet": "China"
+      },
+      "IN": {
+        "base": "4.280",
+        "benchmark": "1.458",
+        "bm_row": 218,
+        "group": "7209",
+        "route": "(C)",
+        "row": 102,
+        "sheet": "India"
+      },
+      "JP": {
+        "base": "2.143",
+        "benchmark": "1.458",
+        "bm_row": 218,
+        "group": "7209",
+        "route": "(C)",
+        "row": 102,
+        "sheet": "Japan"
+      },
+      "TR": {
+        "base": "2.510",
+        "benchmark": "1.458",
+        "bm_row": 218,
+        "group": "7209",
+        "route": "(C)",
+        "row": 102,
+        "sheet": "T\u00fcrkiye"
+      }
+    },
+    "72193310": {
+      "CN": {
+        "base": "5.590",
+        "benchmark": "1.27",
+        "bm_row": 609,
+        "group": "7219 33",
+        "route": "(1)",
+        "row": 144,
+        "sheet": "China"
+      },
+      "IN": {
+        "base": "6.500",
+        "benchmark": "1.27",
+        "bm_row": 609,
+        "group": "7219 33",
+        "route": "(1)",
+        "row": 144,
+        "sheet": "India"
+      },
+      "JP": {
+        "base": "3.360",
+        "benchmark": "1.27",
+        "bm_row": 609,
+        "group": "7219 33",
+        "route": "(1)",
+        "row": 144,
+        "sheet": "Japan"
+      },
+      "TR": {
+        "base": "5.540",
+        "benchmark": "1.27",
+        "bm_row": 609,
+        "group": "7219 33",
+        "route": "(1)",
+        "row": 144,
+        "sheet": "T\u00fcrkiye"
+      }
+    },
+    "76042100": {
+      "AE": {
+        "base": "2.220",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 17,
+        "sheet": "United Arab Emirates"
+      },
+      "BH": {
+        "base": "2.220",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 8,
+        "sheet": "Bahrain"
+      },
+      "CN": {
+        "base": "4.881",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 47,
+        "sheet": "China"
+      },
+      "EG": {
+        "base": "3.025",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 47,
+        "sheet": "Egypt"
+      },
+      "IN": {
+        "base": "3.444",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 47,
+        "sheet": "India"
+      },
+      "JP": {
+        "base": "1.290",
+        "benchmark": "0.152",
+        "bm_row": 1714,
+        "group": "7604 21 00",
+        "route": "(L)",
+        "row": 47,
+        "sheet": "Japan"
+      },
+      "OM": {
+        "base": "2.050",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 17,
+        "sheet": "Oman"
+      },
+      "SA": {
+        "base": "2.050",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 38,
+        "sheet": "Saudi Arabia"
+      },
+      "TR": {
+        "base": "3.741",
+        "benchmark": "1.493",
+        "bm_row": 1713,
+        "group": "7604 21 00",
+        "route": "(K)",
+        "row": 47,
+        "sheet": "T\u00fcrkiye"
+      }
+    },
+    "76042990": {
+      "AE": {
+        "base": "2.220",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 19,
+        "sheet": "United Arab Emirates"
+      },
+      "BH": {
+        "base": "2.220",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 10,
+        "sheet": "Bahrain"
+      },
+      "CN": {
+        "base": "4.881",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 49,
+        "sheet": "China"
+      },
+      "EG": {
+        "base": "3.025",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 49,
+        "sheet": "Egypt"
+      },
+      "IN": {
+        "base": "3.444",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 49,
+        "sheet": "India"
+      },
+      "JP": {
+        "base": "1.290",
+        "benchmark": "0.152",
+        "bm_row": 1718,
+        "group": "7604 29 90",
+        "route": "(L)",
+        "row": 49,
+        "sheet": "Japan"
+      },
+      "OM": {
+        "base": "2.050",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 19,
+        "sheet": "Oman"
+      },
+      "SA": {
+        "base": "2.050",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 40,
+        "sheet": "Saudi Arabia"
+      },
+      "TR": {
+        "base": "3.741",
+        "benchmark": "1.493",
+        "bm_row": 1717,
+        "group": "7604 29 90",
+        "route": "(K)",
+        "row": 49,
+        "sheet": "T\u00fcrkiye"
+      }
+    }
+  },
+  "publications": {
+    "base": {
+      "sha256": "b4b97e63b7ddad901704bfbaf15b4f3ef34e44fc01e94ec68efdb14164da9215",
+      "url": "https://www.trade.gov.ae/documents/d/guest/uae-eurasia_epa"
+    },
+    "benchmarks": {
+      "sha256": "b79108b025e697822f0f59de477fa68066c1c05c228fae2270cd230af84e8a7b",
+      "url": "https://taxation-customs.ec.europa.eu/document/download/9877523c-2a02-4926-a211-aefae7cf6d0d_en?filename=CBAM%20Benchmarks_20260206.xlsx"
+    },
+    "defaults": {
+      "sha256": "900583811c7e1194799eb9bdbad2d6d7e1100f5a7d80a664c1584a8fce6f9f35",
+      "url": "https://taxation-customs.ec.europa.eu/document/download/1c05d211-80cb-4aaa-8ef0-e08005a95d7e_en?filename=DV%20correcting%20act_final%20update_06.08.xlsx"
+    }
+  },
+  "tariff": {
+    "720917": {
+      "line": "72091700",
+      "page": 111,
+      "percent": "5"
+    },
+    "721933": {
+      "line": "72193300",
+      "page": 114,
+      "percent": "5"
+    },
+    "760421": {
+      "line": "76042100",
+      "page": 123,
+      "percent": "5"
+    },
+    "760429": {
+      "line": "76042900",
+      "page": 123,
+      "percent": "5"
+    },
+    "841370": {
+      "line": "84137000",
+      "page": 129,
+      "percent": "5"
+    },
+    "850152": {
+      "line": "85015200",
+      "page": 138,
+      "percent": "5"
+    },
+    "850440": {
+      "line": "85044090",
+      "page": 138,
+      "percent": "0"
+    },
+    "850760": {
+      "line": "85076000",
+      "page": 139,
+      "percent": "5"
+    },
+    "854143": {
+      "line": "85414300",
+      "page": 143,
+      "percent": "0"
+    }
+  }
+}

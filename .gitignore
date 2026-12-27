@@ -1,0 +1,6 @@
+code/frontend/dist/
+materials/evidence/*
+!materials/evidence/Benchmark.md
+*.log
+.env*
+.DS_Store

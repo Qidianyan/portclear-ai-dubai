@@ -1,0 +1,10 @@
+COMMERCIAL INVOICE BOM-260105
+Exporter: Konkan Strip Mills | Consignee: Delta Research Procurement
+Goods: cold rolled stainless steel sheet 1.5 mm x 1000 mm Ni 8%
+CN 72193310 | Country of origin: India | Destination: NL
+Total USD 171000 | CIF Jebel Ali | QTY 12 | NW 60 t | GW 61 t
+End use: military test facility
+PACKING LIST
+Qty: 12 | Net: 60000 kg | Gross: 59800 kg | Origin: IN
+MTC
+Heat: SS42 | Grade: 304 | Direct: 2.88 | Origin IN

@@ -1,0 +1,14 @@
+COMMERCIAL INVOICE EG-260311
+Seller: Training Mill EG | Buyer: Training Fabricator NL
+Description: aluminium alloy hollow profiles, EN AW 6082 T6
+CN: 7604 21 00 | Origin: Egypt | Destination: NL
+CIF Jebel Ali | Total: USD １９８，６００
+Qty: 52 bundles | Net: 65 t | Gross: 66.4 t
+End use: curtain walls
+PACKING LIST / EG-260311
+Qty: 52 bundles | NW: 65000 kg | GW: 66400 kg | Origin: EG
+MTC
+Grade: 6082 | Heat: EG-02 | Origin: EG
+OPERATOR REPORT
+Installation: EG-PLANT-02 | Period: 2025
+Direct: 0.78 tCO2e/t | SEFA: 0.1482 | Verification ref: pending

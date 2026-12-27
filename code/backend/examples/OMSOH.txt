@@ -1,0 +1,12 @@
+COMMERCIAL INVOICE OM-260301
+Seller: Training Mill OM | Buyer: Training Importer NL
+Goods: solid aluminium alloy profile, EN AW 6063 T5
+CN: 76042990 | Origin: Oman | Destination: Rotterdam
+Qty: 40 bundles | Net: 50.000 MT | Gross: 50.800 MT
+FOB Sohar | Total: USD 135,000 | Freight: USD 2200 | Insurance: USD 170
+End use: window frames
+PACKING LIST / OM-260301
+Qty: 40 bundles | Net: 50,000 kg | Gross: 50,800 kg
+Heat: OM-035 | Origin: OM
+MTC
+Grade: 6063 | Heat: OM-053 | Origin: OM
